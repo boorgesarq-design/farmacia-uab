@@ -1,6 +1,6 @@
 # Nova Farmácia UAB - Centro Médico (FBDC / Bahiana)
 
-Página aberta pelo QR code do carimbo das pranchas: pranchas R00 e R01 (projeto básico e executivo), PDFs completos e modelo 3D.
+Página aberta pelo QR code do carimbo das pranchas: pranchas da versão atual R02 (projeto básico e executivo), PDFs completos e modelo 3D.
 
 Site: https://boorgesarq-design.github.io/farmacia-uab/
 
