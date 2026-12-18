@@ -35,7 +35,8 @@ h1,h2{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01
   <div class="logos"><img class="la" src="img/logo_arqdesign.png" alt="ARQ DESIGN - Arquitetura e Urbanismo"><img class="lbh" src="img/logo_bahiana.png" alt="Bahiana - Escola de Medicina e Saúde Pública"></div>
   <p class="eyebrow">Projeto de arquitetura · FBDC / Bahiana</p>
   <h1>Nova Farmácia · Centro Médico UAB</h1>
-  <p>Projeto de arquitetura da FBDC (Bahiana). Esta página mostra somente a versão atual (R03) do projeto; toque em uma prancha para ampliar. Os PDFs completos e o modelo 3D estão ao final.</p>
+  <p>Projeto de arquitetura da FBDC (Bahiana). Esta página mostra somente a versão atual (R03) do projeto; toque em uma prancha para ampliar. Abaixo, o projeto básico (Anvisa) e o projeto executivo, cada um com seu PDF, e o modelo 3D.</p>
+  <p><a class="btn" href="#pb">Projeto básico</a> <a class="btn" href="#ex">Projeto executivo</a> <a class="btn" href="#modelo-3d">Modelo 3D</a></p>
   <p class="eyebrow">Versão atual · R03</p>
 </header>
 <style>
@@ -52,9 +53,8 @@ h1,h2{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01
 .sec h2{border-left:4px solid var(--acc);padding-left:12px}
 </style>
 <main>
-<section class="sec band" id="pb"><h2>Projeto básico (VISA)</h2><p class="sub">Pranchas para análise da Vigilância Sanitária.</p><div class="grid" id="gPB"></div></section>
-<section class="sec band" id="ex" style="padding-top:0"><h2>Projeto executivo</h2><p class="sub">Pranchas para obra: elétrica, forro, acabamentos, climatização, hidrossanitário, marcenaria e esquadrias.</p><div class="grid" id="gEX"></div>
-<div class="dl" id="dl"></div></section>
+<section class="sec band" id="pb"><h2>Projeto básico (Anvisa / VISA)</h2><p class="sub">Pranchas enviadas para análise da Vigilância Sanitária.</p><div class="grid" id="gPB"></div><div class="dl" id="dlPB"></div></section>
+<section class="sec band" id="ex" style="padding-top:0"><h2>Projeto executivo</h2><p class="sub">Pranchas para obra: elétrica, forro, acabamentos, climatização, hidrossanitário, marcenaria e esquadrias.</p><div class="grid" id="gEX"></div><div class="dl" id="dlEX"></div></section>
 <style>
 .m3d .fig{position:relative;height:min(78vh,720px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#ddd}
 .m3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -116,7 +116,8 @@ function render() {
       return `<button class="card" data-i="${i}"><img loading="lazy" src="${esc(src)}" alt="Prancha ${esc(f)} ${esc(n)}"><b>${esc(f)} ${esc(n)} · ${esc(t)}</b><span>${rev}</span></button>`;
     }).join('');
   }
-  document.getElementById('dl').innerHTML = ['PB', 'EX'].map(f => `<a class="btn" href="${PDF[rev][f]}">PDF completo ${f} ${rev}</a>`).join('');
+  document.getElementById('dlPB').innerHTML = `<a class="btn" href="${PDF[rev].PB}">Baixar projeto básico (PDF)</a>`;
+  document.getElementById('dlEX').innerHTML = `<a class="btn" href="${PDF[rev].EX}">Baixar projeto executivo (PDF)</a><a class="btn" href="#modelo-3d">Ver o modelo 3D</a>`;
 }
 function open(i) { idx = (i + list.length) % list.length; const s = list[idx]; li.src = s.src; li.alt = s.t; lt.textContent = `${rev} · ${s.f} ${s.n} · ${s.t}`; lb.classList.add('on'); }
 document.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(+c.dataset.i); });
